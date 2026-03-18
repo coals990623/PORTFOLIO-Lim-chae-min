@@ -1,0 +1,1305 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 기본 설정: 글꼴 + 배경 애니메이션 */
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  animation: none;
+}
+
+/* 인트로 이후에 나타나는 메인 포트폴리오 랩퍼 */
+#portfolio {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 32px 96px;
+  color: #111111;
+  z-index: 1;
+
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* 중앙 네비게이션 섹션 (처음 시작 시·메뉴 화면) */
+.hero-nav {
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #999999;
+}
+
+.main-nav {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.main-nav .nav-link {
+  border: none;
+  background: transparent;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #222222;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.main-nav .nav-link:hover {
+  background-color: #111111;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.main-nav .nav-link:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* Profile 섹션 */
+.profile-section {
+  padding: 24px 0 56px;
+}
+
+.profile-inner {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.profile-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f1f1f1, #e0e0e0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777777;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-title {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.profile-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.profile-meta div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  column-gap: 8px;
+  font-size: 0.88rem;
+}
+
+.profile-meta dt {
+  font-weight: 600;
+  color: #555555;
+}
+
+.profile-meta dd {
+  margin: 0;
+  color: #222222;
+}
+
+.profile-meta-item--spaced dd {
+  line-height: 1.75;
+}
+
+.cert-bold {
+  font-weight: 600;
+}
+
+.skills-section {
+  margin-top: 12px;
+}
+
+.skills-section h3 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.skill-name {
+  color: #444444;
+}
+
+.skill-bar {
+  display: flex;
+  gap: 4px;
+}
+
+.skill-bar .segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #dddddd;
+}
+
+.skill-bar .segment.filled {
+  background: #111111;
+}
+
+/* 자기소개서: 프로필 전체(사진+정보)와 같은 폭 */
+.about-section {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.about-content {
+  width: 100%;
+  max-width: 100%;
+  line-height: 1.75;
+}
+
+.about-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #111111;
+}
+
+.about-lead {
+  font-size: 1.05rem;
+  color: #333333;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.about-body {
+  font-size: 0.95rem;
+  color: #444444;
+}
+
+.about-body p {
+  margin: 0 0 1em 0;
+}
+
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+.about-body code {
+  font-size: 0.9em;
+  padding: 0.12em 0.4em;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+
+/* 자기소개서 관련 이미지 아카이브 (자기소개서와 같은 너비) */
+.about-archive {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.archive-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333333;
+}
+
+.archive-nav-wrap {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 사진 스크롤 영역만 자기소개서와 동일 너비 */
+.archive-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 화살표: 사진 영역 밖으로 빼기 */
+.archive-arrow {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  z-index: 1;
+}
+
+.archive-arrow-left {
+  left: 0;
+  transform: translate(-100%, -50%);
+  margin-left: -8px;
+}
+
+.archive-arrow-right {
+  right: 0;
+  transform: translate(100%, -50%);
+  margin-right: -8px;
+}
+
+.archive-arrow:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.archive-arrow-left:active {
+  transform: translate(-100%, -50%) scale(0.96);
+}
+
+.archive-arrow-right:active {
+  transform: translate(100%, -50%) scale(0.96);
+}
+
+.archive-scroll-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.archive-scroll-wrap::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+}
+
+.archive-scroll-wrap::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.archive-track {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+/* 프로필 사진 세로의 절반 높이: 약 162px (260 * 5/4 / 2) */
+.archive-item {
+  flex-shrink: 0;
+  width: 240px;
+  height: 162px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e5e5e5;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.archive-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.archive-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 라이트박스: 화면 전체 어둡게 + 확대 이미지 + 자연스러운 애니메이션 */
+.archive-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.archive-lightbox.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* 화면 전체 어두운 배경 */
+.archive-lightbox-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.archive-lightbox.is-open .archive-lightbox-backdrop {
+  opacity: 1;
+}
+
+/* 아카이브 줌 컨트롤 */
+.archive-lightbox-zoom-controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.archive-lightbox.is-open .archive-lightbox-zoom-controls {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.archive-lightbox-zoom-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.archive-lightbox-zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.archive-lightbox-zoom-value {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+  min-width: 2.5em;
+  text-align: center;
+}
+
+.archive-lightbox-img-wrap {
+  position: relative;
+  z-index: 1;
+  transform-origin: center center;
+  transform: scale(var(--archive-zoom, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 확대 이미지: 열릴 때 살짝 작은 상태에서 커지며 등장 */
+.archive-lightbox-img {
+  max-width: min(960px, 90vw);
+  max-height: min(648px, 85vh);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.archive-lightbox.is-open .archive-lightbox-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.archive-lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+.archive-lightbox.is-open .archive-lightbox-close {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.archive-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Work 섹션 */
+.work-section {
+  padding: 24px 0 56px;
+}
+
+/* Work 프로젝트 카드 (PDF 카드와 동일 스타일, 버튼) */
+.work-project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+  cursor: default;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease, background 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.work-project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
+}
+
+.work-project-card:hover .thumb img {
+  transform: scale(1.07);
+}
+
+.work-project-card-body {
+  cursor: pointer;
+  flex: 1;
+}
+
+.work-project-card .work-pdf-download {
+  align-self: flex-end;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #111111;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #111111;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.work-project-card .work-pdf-download:hover {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.work-card-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-end;
+  margin-top: 16px;
+}
+
+.work-card-buttons .work-pdf-download {
+  margin-top: 0;
+  align-self: auto;
+}
+
+.work-project-card .work-process-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #111111;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #111111;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.work-project-card .work-process-btn:hover {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+/* Process 라이트박스: 전체화면 어둡게 + 사진 화면 절반, 좌우 화살표 */
+.process-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.process-lightbox.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.process-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.process-lightbox.is-open .process-lightbox-backdrop {
+  opacity: 1;
+}
+
+.process-lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.process-lightbox.is-open .process-lightbox-close {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.process-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.process-lightbox-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.process-lightbox.is-open .process-lightbox-arrow {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.process-lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.process-lightbox-prev {
+  left: 20px;
+}
+
+.process-lightbox-next {
+  right: 20px;
+}
+
+/* (구) 단일 이미지 래퍼는 더 이상 사용하지 않음 */
+.process-lightbox-img-wrap {
+  display: none;
+}
+
+/* Process 슬라이드 스테이지: 가운데 큰 사진 + 양 옆 작은 미리보기, 겹침 없이 간격 확보 */
+.process-lightbox-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(1200px, 96vw);
+  height: min(72vh, 780px);
+  overflow: visible;
+  background: transparent;
+}
+
+.process-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.process-no-transition .process-slide {
+  transition: none;
+}
+
+.process-slide {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.58);
+  transition: left 420ms cubic-bezier(0.33, 1, 0.68, 1), opacity 420ms ease, transform 420ms cubic-bezier(0.33, 1, 0.68, 1);
+  will-change: left, opacity, transform;
+  z-index: 1;
+  background: transparent;
+}
+
+.process-slide--prev { left: 14%; opacity: 0.55; z-index: 2; }
+.process-slide--current { left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1); z-index: 3; }
+.process-slide--next { left: 86%; opacity: 0.55; z-index: 2; }
+
+.process-lightbox.is-animating .process-slide {
+  pointer-events: none;
+}
+
+/* 다음으로: 가운데→왼쪽, 오른쪽→가운데, 왼쪽은 밖으로 */
+.process-lightbox.is-animating.shift-next .process-slide--prev { left: -10%; opacity: 0; }
+.process-lightbox.is-animating.shift-next .process-slide--current { left: 14%; opacity: 0.55; transform: translate(-50%, -50%) scale(0.58); }
+.process-lightbox.is-animating.shift-next .process-slide--next { left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1); z-index: 3; }
+
+/* 이전으로: 가운데→오른쪽, 왼쪽→가운데, 오른쪽은 밖으로 */
+.process-lightbox.is-animating.shift-prev .process-slide--next { left: 110%; opacity: 0; }
+.process-lightbox.is-animating.shift-prev .process-slide--current { left: 86%; opacity: 0.55; transform: translate(-50%, -50%) scale(0.58); }
+.process-lightbox.is-animating.shift-prev .process-slide--prev { left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1); z-index: 3; }
+
+/* 버튼 누르는 순간 새 사진이 오른쪽/왼쪽에서 바로 들어오도록 (메인 애니메이션과 동시) */
+.process-slide--next-next { left: 110%; opacity: 0; pointer-events: none; }
+.process-lightbox.is-animating.shift-next .process-slide--next-next { left: 86%; opacity: 0.55; }
+.process-slide--prev-prev { left: -10%; opacity: 0; pointer-events: none; }
+.process-lightbox.is-animating.shift-prev .process-slide--prev-prev { left: 14%; opacity: 0.55; }
+
+.process-img {
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: none;
+  background: transparent !important;
+}
+
+.process-img--main,
+.process-img--side {
+  width: min(56vw, 720px);
+  height: min(68vh, 720px);
+  filter: saturate(0.98);
+}
+
+.process-counter {
+  position: absolute;
+  left: 50%;
+  bottom: -36px;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px 10px;
+  border-radius: 999px;
+  user-select: none;
+}
+
+/* 프로젝트 갤러리: body 직계, 뷰포트 전체 꽉 차게 */
+.work-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: #000;
+  display: none;
+  overflow: hidden;
+}
+
+.work-gallery.is-open {
+  display: block;
+}
+
+.work-gallery-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.work-gallery-close:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: scale(1.05);
+}
+
+.work-gallery-zoom-controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.work-gallery-zoom-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.work-gallery-zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.work-gallery-zoom-value {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+  min-width: 2.5em;
+  text-align: center;
+}
+
+.work-gallery-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.work-gallery-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.work-gallery-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.work-gallery-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+}
+
+.work-gallery-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#work-gallery-slides {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* 한 화면에 이미지 전체가 보이도록. 슬라이드 사이 간격으로 이미지 구분 */
+.work-gallery-slide {
+  position: relative;
+  width: 100%;
+  height: calc(100vh * var(--gallery-zoom, 1));
+  min-height: calc(100vh * var(--gallery-zoom, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px 0;
+  padding: 0;
+  background: #000;
+  box-sizing: border-box;
+}
+
+.work-gallery-slide:last-child {
+  margin-bottom: 0;
+}
+
+/* 4·5번 슬라이드: 높이를 이미지에 맞춰 스크롤로 전체 보기, 가로는 위와 동일 너비(JS로 맞춤) */
+.work-gallery-slide--alt {
+  height: auto;
+  min-height: calc(100vh * var(--gallery-zoom, 1));
+  align-items: flex-start;
+  padding-top: 0;
+}
+
+.work-gallery-slide--alt img.work-gallery-img-alt {
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+}
+
+.work-gallery-slide img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Contact 섹션 */
+.contact-section {
+  padding: 24px 0 56px;
+}
+
+/* 돌아가기 버튼 */
+.back-button {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.8);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  display: none;
+  z-index: 9;
+}
+
+.back-button:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* 섹션 뷰 전환용 기본 상태 + 애니메이션 */
+.profile-section,
+.work-section,
+.contact-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.section-visible {
+  display: block;
+  animation: sectionSlideUp 0.6s ease forwards;
+}
+
+/* 백 버튼으로 돌아갈 때: 섹션이 아래로 내려가며 사라짐 */
+.section-visible.section-exiting {
+  animation: none;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* 메뉴(hero-nav)가 다시 나타날 때 */
+.hero-nav {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hero-nav.hero-entering {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-nav.hero-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#portfolio h2 {
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+#portfolio .description {
+  margin-top: 4px;
+  margin-bottom: 24px;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.portfolio-header {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #999999;
+  margin-bottom: 4px;
+}
+
+/* PDF 카드 그리드 */
+.pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.pdf-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  color: inherit;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease, background 0.35s ease;
+}
+
+.pdf-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
+}
+
+.pdf-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.thumb {
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.6s ease;
+}
+
+.pdf-card:hover .thumb img {
+  transform: scale(1.07);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.text-group h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.text-group p {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.4;
+}
+
+.pdf-button {
+  align-self: flex-end;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #111111;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #111111;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pdf-card:hover .pdf-button {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #111111;
+}
+
+/* 선택 영역에서 중앙으로 확장되는 디테일 모달 */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.0);
+  opacity: 0;
+  transition: background 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.overlay-backdrop.is-open {
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.detail-modal {
+  position: fixed;
+  inset: 0;
+  width: min(520px, 80vw);
+  max-height: 70vh;
+  margin: auto;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 20px 22px 22px;
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: center center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+  z-index: 11;
+}
+
+.detail-modal.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.detail-thumb {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e3e3e3;
+  flex: 0 0 auto;
+}
+
+.detail-thumb img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.detail-text {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.detail-text h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.detail-text p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #444444;
+}
+
+.detail-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #333333;
+}
+
+.detail-close:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* 배경: 검정 → 흰색 */
+@keyframes bgToWhite {
+  0% {
+    background-color: #111111;
+  }
+  100% {
+    background-color: #f5f5f5;
+  }
+}
+
+/* 포트폴리오: 아래에서 위로 올라오면서 나타남 */
+@keyframes showPortfolio {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 섹션이 아래에서 위로 자연스럽게 올라오는 애니메이션 */
+@keyframes sectionSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
