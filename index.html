@@ -6,11 +6,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 첫 화면 배경(전체를 깔아두는 이미지) -->
+  <div class="title-bg" aria-hidden="true"></div>
+
   <!-- 흰 화면이 된 후에 나타날 포트폴리오 메인 영역 -->
   <main id="portfolio">
     <!-- 중앙 네비게이션 섹션 -->
     <section class="hero-nav">
-      <p class="hero-eyebrow">Spatial Design Portfolio</p>
+      <p class="hero-eyebrow">LIM CHAE MIN PORTFOLIO</p>
       <nav class="main-nav">
         <button class="nav-link" data-target="#section-profile">Profile</button>
         <button class="nav-link" data-target="#section-work">Work</button>
@@ -24,11 +27,16 @@
     <!-- Profile 섹션 -->
     <section id="section-profile" class="profile-section">
       <div class="profile-inner">
-        <div class="profile-photo-placeholder">
-          <span>Photo<br />Placeholder</span>
-        </div>
+        <figure class="profile-photo-wrap">
+          <img
+            src="profile/1.png"
+            alt="임채민 프로필 사진"
+            class="profile-photo"
+            decoding="async"
+          />
+        </figure>
         <div class="profile-info">
-          <h2 class="profile-title">Profile</h2>
+          <h2 class="profile-title">PROFILE</h2>
           <dl class="profile-meta">
             <div>
               <dt>이름</dt>
@@ -36,11 +44,11 @@
             </div>
             <div>
               <dt>전화번호</dt>
-              <dd>010-0000-0000</dd>
+              <dd>010-3306-2176</dd>
             </div>
             <div>
               <dt>이메일</dt>
-              <dd>example@email.com</dd>
+              <dd>coals990623@naver.com</dd>
             </div>
             <div class="profile-meta-item--spaced">
               <dt>학력</dt>
@@ -57,10 +65,30 @@
           </dl>
 
           <section class="skills-section">
-            <h3>주요 사용 툴</h3>
+            <h3>스킬</h3>
             <ul class="skills-list">
               <li class="skill-item">
+                <span class="skill-name">SketchUp</span>
+                <div class="skill-bar">
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment"></span>
+                </div>
+              </li>
+              <li class="skill-item">
                 <span class="skill-name">AutoCAD</span>
+                <div class="skill-bar">
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Enscape</span>
                 <div class="skill-bar">
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
@@ -76,27 +104,7 @@
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
-                  <span class="segment"></span>
-                </div>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">SketchUp</span>
-                <div class="skill-bar">
                   <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment"></span>
-                  <span class="segment"></span>
-                </div>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Enscape</span>
-                <div class="skill-bar">
-                  <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment"></span>
                 </div>
               </li>
               <li class="skill-item">
@@ -105,12 +113,32 @@
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
-                  <span class="segment filled"></span>
-                  <span class="segment filled"></span>
+                  <span class="segment"></span>
+                  <span class="segment"></span>
                 </div>
               </li>
               <li class="skill-item">
                 <span class="skill-name">Illustrator</span>
+                <div class="skill-bar">
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">ZBrush</span>
+                <div class="skill-bar">
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment filled"></span>
+                  <span class="segment"></span>
+                  <span class="segment"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-name">Figma</span>
                 <div class="skill-bar">
                   <span class="segment filled"></span>
                   <span class="segment filled"></span>
@@ -127,7 +155,7 @@
       <!-- 자기소개서: 프로필 전체(사진+정보)와 같은 폭 -->
       <section class="about-section">
         <div class="about-content">
-          <h2 class="about-title">자기소개서</h2>
+          <h2 class="about-title">Introduction</h2>
           <p class="about-lead">
             점이 선이 되는 순간, 오브제가 공간이 됩니다. 저는 그 번역의 과정을 설계하는 디자이너입니다.
           </p>
@@ -318,10 +346,32 @@
       </section>
     </section>
 
-    <!-- Contact 섹션 (임시 자리) -->
+    <!-- Contact -->
     <section id="section-contact" class="contact-section">
       <h2>Contact</h2>
-      <p>이 영역에는 최종 연락처와 링크 정보가 들어갈 예정입니다.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">전화번호</span>
+          <a href="tel:+821033062176">010-3306-2176</a>
+        </li>
+        <li>
+          <span class="contact-label">이메일</span>
+          <a href="mailto:coals990623@naver.com">coals990623@naver.com</a>
+        </li>
+        <li>
+          <span class="contact-label">웹사이트</span>
+          <a
+            href="https://coals990623.github.io/PORTFOLIO-Lim-chae-min/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >https://coals990623.github.io/PORTFOLIO-Lim-chae-min/</a>
+        </li>
+      </ul>
+
+      <!-- AI 바이브 코딩 멘트: Contact 화면에서만 표시 -->
+      <footer class="site-footer site-footer--contact-only" role="contentinfo">
+        <p class="site-footer-note">이 페이지는 AI를 통한 바이브 코딩으로 제작하였습니다.</p>
+      </footer>
     </section>
   </main>
 

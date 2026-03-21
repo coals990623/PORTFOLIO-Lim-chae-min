@@ -21,6 +21,23 @@ body {
   animation: none;
 }
 
+/* 첫 화면 배경 이미지: 버튼/텍스트는 그 위에 표시되도록 z-index 분리 */
+.title-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.62)
+    ),
+    url("title/1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 /* 인트로 이후에 나타나는 메인 포트폴리오 랩퍼 */
 #portfolio {
   position: relative;
@@ -62,10 +79,11 @@ body {
   gap: 16px;
   padding: 12px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .main-nav .nav-link {
@@ -78,7 +96,7 @@ body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  color: #222222;
+  color: rgba(17, 17, 17, 0.72);
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
@@ -105,19 +123,25 @@ body {
   align-items: flex-start;
 }
 
-.profile-photo-placeholder {
+.profile-photo-wrap {
   width: 100%;
+  margin: 0;
   aspect-ratio: 4 / 5;
   border-radius: 22px;
-  background: linear-gradient(135deg, #f1f1f1, #e0e0e0);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 0.8rem;
-  color: #777777;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  -ms-interpolation-mode: bicubic;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .profile-info {
@@ -183,7 +207,7 @@ body {
 
 .skill-item {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   font-size: 0.85rem;
@@ -977,6 +1001,69 @@ body {
 /* Contact 섹션 */
 .contact-section {
   padding: 24px 0 56px;
+}
+
+.contact-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+}
+
+.contact-label {
+  flex: 0 0 88px;
+  font-weight: 600;
+  color: #555555;
+}
+
+.contact-list a {
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+
+.contact-list a:hover {
+  color: #444444;
+}
+
+/* 페이지 하단 크레딧 (Contact 섹션 안에서만 사용) */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px 28px;
+  text-align: center;
+}
+
+.site-footer--contact-only {
+  margin-top: 48px;
+  padding-bottom: 8px;
+}
+
+.site-footer-note {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgba(17, 17, 17, 0.45);
 }
 
 /* 돌아가기 버튼 */
